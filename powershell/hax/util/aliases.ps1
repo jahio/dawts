@@ -57,8 +57,8 @@ function real-which { /usr/bin/which @Args }
 
 # Redefine less as moar
 function less {
-  if (Get-Command moor -ErrorAction SilentlyContinue) {
-    moor @Args
+  if (Get-Command moar -ErrorAction SilentlyContinue) {
+    moar @Args
   }
   else {
     /usr/bin/less -r @Args
