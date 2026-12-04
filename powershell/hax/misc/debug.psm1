@@ -1,6 +1,5 @@
 #!/usr/bin/env pwsh
 
-
 <# -- DISABLED as of 2022-05-10: This is hacky and bad and doesn't work anyway, kill it
 
 $DebugPreference = 'SilentlyContinue'

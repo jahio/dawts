@@ -9,6 +9,22 @@
 $env:DISABLE_SPRING = $true
 #$env:RUBY_CONFIGURE_OPTS = "--with-openssl-dir=$openssl11"
 
+# Disables coverband output (Order.co quirk)
+function Disable-Coverband {
+  $env:COVERBAND_DISABLE_AUTO_START = $true
+}
+
+# Turns coverband back on
+function Enable-Coverband {
+  Remove-Item Env:COVERBAND_DISABLE_AUTO_START
+}
+
+# Turn off coverband, it can be re-enabled if needed on the fly.
+Disable-Coverband
+
+# Turns off some annoying warnings caused by Order.co's stuff
+$env:RUBYOPT = "-rbenchmark $env:RUBYOPT"
+
 <#
 .SYNOPSIS
   TODO
