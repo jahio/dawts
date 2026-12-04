@@ -317,3 +317,8 @@ $RECYCLE.BIN/
 *.lnk
 
 .ruby-lsp
+
+**/.claude/settings.local.json
+
+# Ignore .editorconfig as the rest of the various teams may not dig on that
+.editorconfig

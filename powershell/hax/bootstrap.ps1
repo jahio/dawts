@@ -10,7 +10,7 @@ $env:HOMEBREW_COLOR = 1
 $env:HOMEBREW_NO_ANALYTICS = 1
 
 # Set Up Homebrew: Defaults to $HOME/opt/brew, but uses /home/linuxbrew/.linuxbrew on Linux
-$brew_location = "$HOME/opt/brew"
+$brew_location = "/opt/homebrew"
 
 if ($IsLinux) {
   $brew_location = "/home/linuxbrew/.linuxbrew"
@@ -21,3 +21,7 @@ if ($IsLinux) {
 # so we have to take the path as a string, pass that to the first invoke to get it to run
 # the command itself, then pass the *OUTPUT* from that command to the second Invoke.
 # Convoluted, but it works.
+
+# This is for mise, used at order.co:
+(&mise activate pwsh) | Out-String | Invoke-Expression
+

@@ -22,7 +22,7 @@ $currentPath = $env:PATH -Split ":" | Select-Object -Uniq
 # Declare what we want in our $PATH here; we'll filter out duplicates below
 # Keep order of precedence in mind here; first binary found wins.
 $updatedPath = (
-  "$HOME/opt/brew/bin",
+  "/opt/homebrew/bin",
   "$HOME/opt/bin",                                    # Personal scripts/symlinks to misc. stuff
   "$HOME/.local/bin",                                 # Stuff installed by pip/pipx
   "$HOME/.cargo/bin",                                 # From cargo, package installer for rust-lang
@@ -35,8 +35,8 @@ $updatedPath = (
   "/bin",
   "/sbin",
   "/usr/libexec",
-  "$HOME/opt/brew/opt/postgresql@18/bin",
-  "$HOME/opt/brew/opt/openjdk/bin"
+  "/opt/homebrew/opt/postgresql@18/bin",
+  "/opt/homebrew/opt/openjdk/bin"
 ) | Select-Object -Uniq
 
 $env:PATH = (($updatedPath + $currentPath) | Select-Object -Uniq) -Join ":"
@@ -66,4 +66,24 @@ $env:VISUAL=(which nano).Definition
 $env:PAGER=(which moor).Definition
 
 # Put something pretty on the screen
-neofetch --disable packages shell theme de wm icons --cpu_temp C --speed_shorthand on --bold on --underline on --memory_percent on --ascii_distro ($neofetch_ascii_options | Get-Random)
+#neofetch --disable packages shell theme de wm icons --cpu_temp C --speed_shorthand on --bold on --underline on --memory_percent on --ascii_distro ($neofetch_ascii_options | Get-Random)
+# Only render the banner for an interactive terminal. When stdout is captured
+# (Cursor/Claude hooks, command substitution, non-interactive pwsh) an
+# unconditional banner corrupts the consumer output (e.g. hook JSON).
+if (-not [Console]::IsOutputRedirected) {
+  fastfetch
+}
+
+function opaws-vault {
+  $old_passphrase = $env:AWS_VAULT_FILE_PASSPHRASE
+  $old_backend    = $env:AWS_VAULT_BACKEND
+  try {
+    $env:AWS_VAULT_FILE_PASSPHRASE = "op://Employee/AWS Vault Keychain/password"
+    $env:AWS_VAULT_BACKEND         = "file"
+    op run -- aws-vault @args
+  }
+  finally {
+    $env:AWS_VAULT_FILE_PASSPHRASE = $old_passphrase
+    $env:AWS_VAULT_BACKEND         = $old_backend
+  }
+}
